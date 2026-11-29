@@ -48,7 +48,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($action === 'delete' && $id) {
         database()->prepare('DELETE FROM servers WHERE id = ?')->execute([$id]);
         flash('success', 'Servidor excluido.');
-        redirect('servers.php');
+        redirect('servers.php?section=devices');
     }
 
     $clientId = filter_input(INPUT_POST, 'client_id', FILTER_VALIDATE_INT);
@@ -61,7 +61,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (!$clientId || $name === '') {
         flash('error', 'Cliente e nome são obrigatórios.');
-        redirect('servers.php');
+            redirect('servers.php?section=devices');
     }
 
     try {
@@ -80,9 +80,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } catch (PDOException $exception) {
         flash('error', 'Não foi possível salvar o servidor.');
     }
-    redirect('servers.php');
+    redirect('servers.php?section=devices');
 }
 
+$section = ($_GET['section'] ?? 'accesses') === 'devices' ? 'devices' : 'accesses';
 $search = trim((string) ($_GET['search'] ?? ''));
 $serverSql = 'SELECT s.*, c.trade_name, c.legal_name
               FROM servers s
@@ -154,17 +155,25 @@ if (isset($_GET['access_action']) && $_GET['access_action'] === 'new') {
     $accessModal = true;
 }
 $flash = consume_flash();
-$serverActions = '<form method="get" class="topbar-search">'
-    . '<span>⌕</span>'
-    . '<input type="search" name="search" value="' . e($search) . '" placeholder="Pesquisar servidor..." aria-label="Pesquisar servidor">'
-    . '</form>';
-if ($search !== '') {
-    $serverActions .= '<a class="secondary topbar-new-client" href="servers.php">Limpar</a>';
+$serverActions = '';
+if ($section === 'devices') {
+    $serverActions = '<form method="get" class="topbar-search">'
+        . '<input type="hidden" name="section" value="devices">'
+        . '<span>⌕</span>'
+        . '<input type="search" name="search" value="' . e($search) . '" placeholder="Pesquisar servidor..." aria-label="Pesquisar servidor">'
+        . '</form>';
+    if ($search !== '') {
+        $serverActions .= '<a class="secondary topbar-new-client" href="servers.php?section=devices">Limpar</a>';
+    }
+    $serverActions .= '<a class="primary topbar-new-client" href="servers.php?section=devices&action=new">+ Novo servidor</a>';
+    render_header('Dispositivos', 'Infraestrutura', 'devices', $serverActions);
+} else {
+    $serverActions = '<a class="primary topbar-new-client" href="servers.php?access_action=new">+ Cadastrar acesso</a>';
+    render_header('Acessos configurados', 'Usuários e Permissões', 'servers', $serverActions);
 }
-$serverActions .= '<a class="primary topbar-new-client" href="servers.php?action=new">+ Novo servidor</a>';
-render_header('Acessos aos servidores', 'Infraestrutura', 'servers', $serverActions);
 ?>
 <?php if ($flash): ?><div class="crud-alert <?= e($flash['type']) ?>"><?= e($flash['message']) ?></div><?php endif; ?>
+<?php if ($section === 'devices'): ?>
 <div class="cards-grid">
 <?php if (!$servers): ?>
   <article class="panel" style="grid-column:1/-1">
@@ -179,10 +188,10 @@ render_header('Acessos aos servidores', 'Infraestrutura', 'servers', $serverActi
     <dl><div><dt>Endereço</dt><dd><?= e(trim((string) $server['host']) !== '' ? $server['host'] : 'Sem endereco/host') ?></dd></div><div><dt>Tipo</dt><dd><?= e($server['server_type']) ?></dd></div><div><dt>Último acesso</dt><dd><?= e($server['last_check_at'] ?: 'Nunca') ?></dd></div></dl>
     <div class="server-card-actions">
       <div class="row-actions">
-        <a class="action-icon action-view" href="servers.php?view=<?= (int) $server['id'] ?>" title="Exibir servidor" aria-label="Exibir servidor">
+        <a class="action-icon action-view" href="servers.php?section=devices&view=<?= (int) $server['id'] ?>" title="Exibir servidor" aria-label="Exibir servidor">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-5 9.5-5 9.5 5 9.5 5-3.5 5-9.5 5-9.5-5-9.5-5Z"></path><circle cx="12" cy="12" r="2.5"></circle></svg>
         </a>
-        <a class="action-icon action-edit" href="servers.php?edit=<?= (int) $server['id'] ?>" title="Editar servidor" aria-label="Editar servidor">
+        <a class="action-icon action-edit" href="servers.php?section=devices&edit=<?= (int) $server['id'] ?>" title="Editar servidor" aria-label="Editar servidor">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l11-11-4-4L4 16v4Z"></path><path d="m13.5 6.5 4 4"></path></svg>
         </a>
         <form method="post" class="inline-form" onsubmit="return confirm('Excluir este servidor e seus acessos?');">
@@ -198,6 +207,7 @@ render_header('Acessos aos servidores', 'Infraestrutura', 'servers', $serverActi
   </article>
 <?php endforeach; ?>
 </div>
+<?php endif; ?>
 
 <?php if ($accessModal): ?>
 <div class="crud-backdrop open">
@@ -258,11 +268,8 @@ render_header('Acessos aos servidores', 'Infraestrutura', 'servers', $serverActi
 </div>
 <?php endif; ?>
 
-<article class="panel" style="margin-top:18px">
-  <div class="panel-header access-panel-header">
-    <div><h2>Acessos configurados</h2><p>Usuários e permissões dos servidores</p></div>
-    <a class="primary" href="servers.php?access_action=new<?= $search !== '' ? '&search=' . urlencode($search) : '' ?>">+ Cadastrar acesso</a>
-  </div>
+<?php if ($section === 'accesses'): ?>
+<article class="panel">
   <div class="table-wrap"><table>
     <thead><tr><th>Servidor</th><th>Usuário externo</th><th>Usuário interno</th><th>Autenticação</th><th>Acesso</th><th>Status</th><th class="actions-column">Ações</th></tr></thead>
     <tbody>
@@ -310,6 +317,7 @@ render_header('Acessos aos servidores', 'Infraestrutura', 'servers', $serverActi
     </tbody>
   </table></div>
 </article>
+<?php endif; ?>
 <?php if (isset($_GET['action']) && $_GET['action'] === 'new' || $editServer): ?>
 <div class="crud-backdrop open"><div class="modal">
   <div class="modal-header"><div><h2><?= $editServer ? 'Editar servidor' : 'Novo servidor' ?></h2><p>Dados de infraestrutura e acesso</p></div><a class="icon-button" href="servers.php">×</a></div>

@@ -14,7 +14,7 @@ function render_header(string $title, string $kicker = 'Administracao', string $
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><?= e($title) ?> - Ideal CRM</title>
-  <link rel="stylesheet" href="styles.css?v=sidebar18">
+  <link rel="stylesheet" href="styles.css?v=sidebar19">
 </head>
 <body>
   <aside class="sidebar">
@@ -26,6 +26,7 @@ function render_header(string $title, string $kicker = 'Administracao', string $
       <a class="nav-item <?= $activePage === 'dashboard' ? 'active' : '' ?>" href="index.php"><span class="nav-icon">⌂</span><span>Visao geral</span></a>
       <a class="nav-item <?= $activePage === 'clients' ? 'active' : '' ?>" href="clients.php"><span class="nav-icon">◎</span><span>Clientes</span></a>
       <a class="nav-item <?= $activePage === 'servers' ? 'active' : '' ?>" href="servers.php"><span class="nav-icon">◇</span><span>Acessos</span></a>
+      <a class="nav-item <?= $activePage === 'devices' ? 'active' : '' ?>" href="servers.php?section=devices"><span class="nav-icon">▦</span><span>Dispositivos</span></a>
       <a class="nav-item <?= $activePage === 'versions' ? 'active' : '' ?>" href="versions.php"><span class="nav-icon">≡</span><span>Versoes</span></a>
       <a class="nav-item <?= $activePage === 'tickets' ? 'active' : '' ?>" href="tickets.php"><span class="nav-icon">▤</span><span>Chamados</span></a>
       <?php if (is_admin()): ?>
@@ -34,7 +35,7 @@ function render_header(string $title, string $kicker = 'Administracao', string $
     </nav>
     <div class="sidebar-footer">
       <div class="avatar"><?= e(mb_strtoupper(mb_substr($user['name'], 0, 1))) ?></div>
-      <div><strong><?= e($user['name']) ?></strong><span><?= e(ucfirst($user['role'])) ?></span><small class="system-version">v1.0.0</small></div>
+      <div><strong><?= e($user['name']) ?></strong><span><?= e(ucfirst($user['role'])) ?></span><small class="system-version">v2.0.0</small></div>
       <a class="icon-button" href="logout.php" title="Sair">↗</a>
     </div>
   </aside>
