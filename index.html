@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ideal Brasil CRM</title>
+  <link rel="stylesheet" href="styles.css?v=sidebar10">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <img class="brand-logo" src="IMG/Logo.jpg" alt="Ideal">
+      <div>
+        <strong>Ideal</strong>
+        <span>Gestão de Clientes</span>
+      </div>
+    </div>
+
+    <nav>
+      <button class="nav-item active" data-page="dashboard">
+        <span class="nav-icon">⌂</span><span>Visão geral</span>
+      </button>
+      <button class="nav-item" data-page="clients">
+        <span class="nav-icon">◎</span><span>Clientes</span>
+      </button>
+      <button class="nav-item" data-page="access">
+        <span class="nav-icon">◇</span><span>Acessos</span>
+      </button>
+      <button class="nav-item" data-page="versions">
+        <span class="nav-icon">≡</span><span>Versões</span>
+      </button>
+      <button class="nav-item" data-page="tickets">
+        <span class="nav-icon">▤</span><span>Chamados</span>
+        <b class="nav-badge">12</b>
+      </button>
+      <button class="nav-item" data-page="users">
+        <span class="nav-icon">♙</span><span>Usuários</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="avatar">JS</div>
+      <div>
+        <strong>Joao Silva</strong>
+        <span>Administrador</span>
+        <small class="system-version">v1.0.0</small>
+      </div>
+      <button class="icon-button" title="Sair">↗</button>
+    </div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <div class="topbar-title">
+        <button type="button" class="sidebar-toggle" id="sidebar-toggle" title="Recolher menu" aria-label="Recolher menu">
+          <span class="hamburger" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+        <div>
+          <span id="page-kicker">Painel principal</span>
+          <h1 id="page-title">Visão geral</h1>
+        </div>
+      </div>
+      <div class="top-actions">
+        <label class="search">
+          <span>⌕</span>
+          <input type="search" placeholder="Buscar sistema...">
+        </label>
+        <button class="icon-button notification" title="Notificações">♧</button>
+      </div>
+    </header>
+
+    <section class="content">
+      <div id="dashboard-page" class="page active">
+        <div class="metrics">
+          <article class="metric">
+            <div class="metric-icon blue">◎</div>
+            <div><span>Clientes ativos</span><strong>128</strong></div>
+            <em>+8 este mês</em>
+          </article>
+          <article class="metric">
+            <div class="metric-icon orange">▤</div>
+            <div><span>Chamados abertos</span><strong>12</strong></div>
+            <em class="warning">4 urgentes</em>
+          </article>
+          <article class="metric">
+            <div class="metric-icon green">↥</div>
+            <div><span>Servidores online</span><strong>96%</strong></div>
+            <em>86 de 89</em>
+          </article>
+          <article class="metric">
+            <div class="metric-icon purple">≡</div>
+            <div><span>Versões pendentes</span><strong>7</strong></div>
+            <em>3 atualizacoes</em>
+          </article>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="panel tickets-panel">
+            <div class="panel-header">
+              <div><h2>Chamados recentes</h2><p>Últimos atendimentos registrados</p></div>
+              <button class="text-button" data-go="tickets">Ver todos</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Chamado</th><th>Cliente</th><th>Prioridade</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>#1048</strong><span>Erro ao emitir nota fiscal</span></td><td>Grupo Aurora</td><td><b class="priority high">Alta</b></td><td><b class="status progress">Em andamento</b></td></tr>
+                  <tr><td><strong>#1047</strong><span>Solicitacao de novo usuario</span></td><td>Mercado Central</td><td><b class="priority normal">Normal</b></td><td><b class="status waiting">Aguardando</b></td></tr>
+                  <tr><td><strong>#1046</strong><span>Atualizacao do modulo financeiro</span></td><td>Transportes Vale</td><td><b class="priority low">Baixa</b></td><td><b class="status done">Concluido</b></td></tr>
+                  <tr><td><strong>#1045</strong><span>Servidor sem acesso remoto</span></td><td>Clinica Vida</td><td><b class="priority urgent">Urgente</b></td><td><b class="status progress">Em andamento</b></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="panel health-panel">
+            <div class="panel-header">
+              <div><h2>Saúde dos servidores</h2><p>Status em tempo real</p></div>
+            </div>
+            <div class="health-score">
+              <div class="gauge"><span>96%</span></div>
+              <div>
+                <strong>86 servidores</strong>
+                <p>Operando normalmente</p>
+              </div>
+            </div>
+            <div class="health-list">
+              <div><span><i class="dot online"></i>Online</span><strong>86</strong></div>
+              <div><span><i class="dot warning-dot"></i>Atencao</span><strong>2</strong></div>
+              <div><span><i class="dot offline"></i>Offline</span><strong>1</strong></div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div id="clients-page" class="page">
+        <div class="toolbar">
+          <label class="search wide"><span>⌕</span><input type="search" placeholder="Buscar cliente..."></label>
+          <button class="secondary">Filtros</button>
+          <button class="primary" id="open-client-modal">+ Novo cliente</button>
+        </div>
+        <article class="panel">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Cliente</th><th>Documento</th><th>Contato</th><th>Servidores</th><th>Status</th><th></th></tr></thead>
+              <tbody>
+                <tr><td><strong>Grupo Aurora</strong><span>Sao Paulo, SP</span></td><td>12.345.678/0001-90</td><td>Maria Santos<span>maria@aurora.com.br</span></td><td>4</td><td><b class="status done">Ativo</b></td><td>•••</td></tr>
+                <tr><td><strong>Mercado Central</strong><span>Campinas, SP</span></td><td>23.456.789/0001-12</td><td>Carlos Lima<span>carlos@mercado.com.br</span></td><td>2</td><td><b class="status done">Ativo</b></td><td>•••</td></tr>
+                <tr><td><strong>Clinica Vida</strong><span>Ribeirao Preto, SP</span></td><td>34.567.890/0001-34</td><td>Ana Costa<span>ana@clinicavida.com.br</span></td><td>3</td><td><b class="status waiting">Em revisao</b></td><td>•••</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+
+      <div id="access-page" class="page">
+        <div class="toolbar">
+          <label class="search wide"><span>⌕</span><input type="search" placeholder="Buscar servidor ou cliente..."></label>
+          <button class="primary">+ Novo acesso</button>
+        </div>
+        <div class="cards-grid">
+          <article class="server-card">
+            <div class="server-head"><span class="server-icon">◇</span><div><strong>srv-aurora-01</strong><p>Grupo Aurora</p></div><b class="status done">Online</b></div>
+            <dl><div><dt>Endereco</dt><dd>192.168.10.21</dd></div><div><dt>Tipo</dt><dd>Windows Server</dd></div><div><dt>Ultimo acesso</dt><dd>Hoje, 09:42</dd></div></dl>
+            <button class="secondary full">Gerenciar acessos</button>
+          </article>
+          <article class="server-card">
+            <div class="server-head"><span class="server-icon">◇</span><div><strong>srv-central-db</strong><p>Mercado Central</p></div><b class="status waiting">Atencao</b></div>
+            <dl><div><dt>Endereco</dt><dd>10.20.30.45</dd></div><div><dt>Tipo</dt><dd>Linux / Ubuntu</dd></div><div><dt>Ultimo acesso</dt><dd>Ontem, 18:15</dd></div></dl>
+            <button class="secondary full">Gerenciar acessos</button>
+          </article>
+        </div>
+      </div>
+
+      <div id="versions-page" class="page">
+        <div class="toolbar">
+          <label class="search wide"><span>⌕</span><input type="search" placeholder="Buscar versao ou cliente..."></label>
+          <button class="primary">+ Registrar versao</button>
+        </div>
+        <article class="panel">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Cliente</th><th>Produto</th><th>Versao atual</th><th>Versao disponivel</th><th>Status</th><th></th></tr></thead>
+              <tbody>
+                <tr><td><strong>Grupo Aurora</strong></td><td>ERP Ideal</td><td>5.12.4</td><td>5.12.4</td><td><b class="status done">Atualizado</b></td><td>•••</td></tr>
+                <tr><td><strong>Mercado Central</strong></td><td>ERP Ideal</td><td>5.11.8</td><td>5.12.4</td><td><b class="status waiting">Atualizacao pendente</b></td><td>•••</td></tr>
+                <tr><td><strong>Clinica Vida</strong></td><td>Gestao Medica</td><td>3.4.1</td><td>3.5.0</td><td><b class="status progress">Agendada</b></td><td>•••</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+
+      <div id="tickets-page" class="page">
+        <div class="toolbar">
+          <label class="search wide"><span>⌕</span><input type="search" placeholder="Buscar chamado..."></label>
+          <button class="secondary">Filtros</button>
+          <button class="primary">+ Novo chamado</button>
+        </div>
+        <article class="panel">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Chamado</th><th>Cliente</th><th>Responsavel</th><th>Prioridade</th><th>Status</th><th>Atualizado</th></tr></thead>
+              <tbody>
+                <tr><td><strong>#1048</strong><span>Erro ao emitir nota fiscal</span></td><td>Grupo Aurora</td><td>Joao Silva</td><td><b class="priority high">Alta</b></td><td><b class="status progress">Em andamento</b></td><td>Hoje, 10:20</td></tr>
+                <tr><td><strong>#1047</strong><span>Solicitacao de novo usuario</span></td><td>Mercado Central</td><td>Mariana Luz</td><td><b class="priority normal">Normal</b></td><td><b class="status waiting">Aguardando</b></td><td>Hoje, 09:12</td></tr>
+                <tr><td><strong>#1045</strong><span>Servidor sem acesso remoto</span></td><td>Clinica Vida</td><td>Joao Silva</td><td><b class="priority urgent">Urgente</b></td><td><b class="status progress">Em andamento</b></td><td>Ontem, 16:45</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+
+      <div id="users-page" class="page">
+        <div class="toolbar">
+          <label class="search wide"><span>⌕</span><input type="search" placeholder="Buscar usuario..."></label>
+          <button class="primary">+ Novo usuario</button>
+        </div>
+        <article class="panel">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Usuario</th><th>E-mail</th><th>Perfil</th><th>Ultimo acesso</th><th>Status</th><th></th></tr></thead>
+              <tbody>
+                <tr><td><div class="user-cell"><span class="avatar small">JS</span><strong>Joao Silva</strong></div></td><td>joao@ideal.com.br</td><td>Administrador</td><td>Hoje, 10:31</td><td><b class="status done">Ativo</b></td><td>•••</td></tr>
+                <tr><td><div class="user-cell"><span class="avatar small pink">ML</span><strong>Mariana Luz</strong></div></td><td>mariana@ideal.com.br</td><td>Suporte</td><td>Hoje, 09:55</td><td><b class="status done">Ativo</b></td><td>•••</td></tr>
+                <tr><td><div class="user-cell"><span class="avatar small gold">RC</span><strong>Rafael Costa</strong></div></td><td>rafael@ideal.com.br</td><td>Consulta</td><td>25/11/2026</td><td><b class="status waiting">Inativo</b></td><td>•••</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="client-modal">
+    <div class="modal">
+      <div class="modal-header"><div><h2>Novo cliente</h2><p>Cadastro basico da empresa</p></div><button class="icon-button" id="close-modal">×</button></div>
+      <form>
+        <div class="form-grid">
+          <label>Razao social<input value="Nova Empresa Ltda"></label>
+          <label>Nome fantasia<input value="Nova Empresa"></label>
+          <label>CNPJ<input placeholder="00.000.000/0001-00"></label>
+          <label>Telefone<input placeholder="(11) 00000-0000"></label>
+          <label>E-mail<input type="email" placeholder="contato@empresa.com.br"></label>
+          <label>Cidade<input value="Sao Paulo"></label>
+          <label class="full">Observacoes<textarea placeholder="Informacoes adicionais"></textarea></label>
+        </div>
+        <div class="modal-actions"><button type="button" class="secondary" id="cancel-modal">Cancelar</button><button type="button" class="primary">Salvar cliente</button></div>
+      </form>
+    </div>
+  </div>
+  <script src="app.js"></script>
+  <script>
+  (function () {
+    const body = document.body;
+    const toggle = document.getElementById('sidebar-toggle');
+    if (!toggle) return;
+    const stored = localStorage.getItem('ideal_crm_sidebar');
+    if (stored === 'collapsed') {
+      body.classList.add('sidebar-collapsed');
+      toggle.setAttribute('title', 'Expandir menu');
+    }
+    toggle.addEventListener('click', function () {
+      const collapsed = body.classList.toggle('sidebar-collapsed');
+      localStorage.setItem('ideal_crm_sidebar', collapsed ? 'collapsed' : 'expanded');
+      toggle.setAttribute('title', collapsed ? 'Expandir menu' : 'Recolher menu');
+    });
+  })();
+  </script>
+</body>
+</html>

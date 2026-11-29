@@ -1,0 +1,5 @@
+USE ideal_crm;
+
+ALTER TABLE clients
+  ADD COLUMN IF NOT EXISTS segment VARCHAR(100) NULL AFTER status,
+  ADD COLUMN IF NOT EXISTS origin VARCHAR(100) NULL AFTER segment;
