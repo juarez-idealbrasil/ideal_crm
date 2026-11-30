@@ -113,7 +113,7 @@ render_header('Chamados', 'Atendimento', 'tickets', $ticketActions);
   <thead><tr><th>Chamado</th><th>Cliente</th><th>Responsável</th><th>Prioridade</th><th>Status</th><th class="actions-column ticket-actions-header">Ações</th></tr></thead>
   <tbody>
   <?php foreach ($tickets as $ticket): ?>
-    <tr><td><strong><?= e($ticket['ticket_number']) ?></strong><span><?= e($ticket['title']) ?></span></td><td><?= e($ticket['trade_name'] ?: $ticket['legal_name']) ?></td><td><?= e($ticket['assigned_name'] ?: 'Nao atribuido') ?></td>
+    <tr><td><strong><?= e($ticket['ticket_number']) ?></strong><span><?= e($ticket['title']) ?></span></td><td><?= e($ticket['trade_name'] ?: $ticket['legal_name']) ?></td><td><?= e($ticket['assigned_name'] ?: 'Não atribuido') ?></td>
       <td><b class="priority <?= $ticket['priority'] === 'urgent' ? 'urgent' : ($ticket['priority'] === 'high' ? 'high' : ($ticket['priority'] === 'low' ? 'low' : 'normal')) ?>"><?= e(ucfirst($ticket['priority'])) ?></b></td>
       <td><b class="status <?= in_array($ticket['status'], ['resolved','closed'], true) ? 'done' : ($ticket['status'] === 'in_progress' ? 'progress' : 'waiting') ?>"><?= e($ticketStatusLabels[$ticket['status']] ?? ucfirst($ticket['status'])) ?></b></td>
       <td class="actions-column">

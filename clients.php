@@ -75,7 +75,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 )->execute([$groupName, $groupDescription ?: null]);
                 flash('success', 'Grupo cadastrado com sucesso.');
             } catch (PDOException $exception) {
-                flash('error', 'Nao foi possivel cadastrar: nome de grupo ja utilizado.');
+                flash('error', 'Não foi possível cadastrar: nome de grupo ja utilizado.');
             }
             redirect($groupRedirect);
         }
@@ -91,7 +91,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 )->execute([$groupName, $groupDescription ?: null, $groupId]);
                 flash('success', 'Grupo alterado com sucesso.');
             } catch (PDOException $exception) {
-                flash('error', 'Nao foi possivel alterar o grupo.');
+                flash('error', 'Não foi possível alterar o grupo.');
             }
             redirect($groupRedirect);
         }
@@ -104,10 +104,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $usageCount = (int) $usageStatement->fetchColumn();
 
             if ($usageCount > 0) {
-                flash('error', 'O grupo nao pode ser excluido porque esta vinculado a empresas.');
+                flash('error', 'O grupo não pode ser excluído porque está vinculado a empresas.');
             } else {
                 database()->prepare('DELETE FROM client_groups WHERE id = ?')->execute([$groupId]);
-                flash('success', 'Grupo excluido com sucesso.');
+                flash('success', 'Grupo excluído com sucesso.');
             }
             redirect($groupRedirect);
         }
@@ -118,7 +118,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($id) {
             $statement = database()->prepare('DELETE FROM clients WHERE id = ?');
             $statement->execute([$id]);
-            flash('success', 'Cliente excluido com sucesso.');
+            flash('success', 'Cliente excluído com sucesso.');
         }
         redirect('clients.php');
     }
@@ -151,13 +151,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         : [];
 
     if ($legalName === '') {
-        flash('error', 'A razao social e obrigatoria.');
+        flash('error', 'A razão social é obrigatória.');
         redirect('clients.php');
     }
 
     if (!in_array($status, ['active', 'under_review', 'inactive'], true)) {
         $status = 'active';
     }
+
+    $tradeName = trim($tradeName);
+    $legalName = trim($legalName);
 
     try {
         if ($action === 'create') {
