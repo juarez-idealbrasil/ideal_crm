@@ -7,6 +7,9 @@ require_once __DIR__ . '/helpers.php';
 function render_header(string $title, string $kicker = 'Administracao', string $activePage = 'clients', string $topbarActions = ''): void
 {
     $user = current_user();
+    $openTickets = (int) database()->query(
+        "SELECT COUNT(*) FROM tickets WHERE status = 'open'"
+    )->fetchColumn();
     ?>
 <!doctype html>
 <html lang="pt-BR">
@@ -28,7 +31,7 @@ function render_header(string $title, string $kicker = 'Administracao', string $
       <a class="nav-item <?= $activePage === 'servers' ? 'active' : '' ?>" href="servers.php"><span class="nav-icon">◇</span><span>Acessos</span></a>
       <a class="nav-item <?= $activePage === 'devices' ? 'active' : '' ?>" href="servers.php?section=devices"><span class="nav-icon">▦</span><span>Dispositivos</span></a>
       <a class="nav-item <?= $activePage === 'versions' ? 'active' : '' ?>" href="versions.php"><span class="nav-icon">≡</span><span>Versoes</span></a>
-      <a class="nav-item <?= $activePage === 'tickets' ? 'active' : '' ?>" href="tickets.php"><span class="nav-icon">▤</span><span>Chamados</span></a>
+      <a class="nav-item <?= $activePage === 'tickets' ? 'active' : '' ?>" href="tickets.php"><span class="nav-icon">▤</span><span>Chamados</span><?php if ($openTickets > 0): ?><b class="nav-badge"><?= $openTickets ?></b><?php endif; ?></a>
       <?php if (is_admin()): ?>
         <a class="nav-item <?= $activePage === 'users' ? 'active' : '' ?>" href="users.php"><span class="nav-icon">♙</span><span>Usuarios</span></a>
       <?php endif; ?>

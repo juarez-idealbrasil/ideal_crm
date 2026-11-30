@@ -6,14 +6,14 @@ require_once __DIR__ . '/crud_layout.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!verify_csrf_token((string) ($_POST['csrf_token'] ?? ''))) {
-        flash('error', 'Sua sessao expirou.');
+        flash('error', 'Sua sessão expirou.');
         redirect('tickets.php');
     }
     $action = (string) ($_POST['action'] ?? '');
     $id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
     if ($action === 'delete' && $id) {
         database()->prepare('DELETE FROM tickets WHERE id=?')->execute([$id]);
-        flash('success', 'Chamado excluido.');
+        flash('success', 'Chamado excluído.');
         redirect('tickets.php');
     }
     $clientId = filter_input(INPUT_POST, 'client_id', FILTER_VALIDATE_INT);
@@ -23,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $priority = (string) post('priority', 'normal');
     $status = (string) post('status', 'open');
     if (!$clientId || $title === '' || $description === '') {
-        flash('error', 'Cliente, titulo e descricao sao obrigatorios.');
+        flash('error', 'Cliente, título e descrição são obrigatórios.');
         redirect('tickets.php');
     }
     try {
@@ -43,7 +43,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             flash('success', 'Chamado atualizado.');
         }
     } catch (PDOException $exception) {
-        flash('error', 'Nao foi possivel salvar o chamado.');
+        flash('error', 'Não foi possível salvar o chamado.');
     }
     redirect('tickets.php');
 }
@@ -143,11 +143,11 @@ render_header('Chamados', 'Atendimento', 'tickets', $ticketActions);
   <form method="post"><input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>"><input type="hidden" name="action" value="<?= $editTicket ? 'update' : 'create' ?>"><?php if ($editTicket): ?><input type="hidden" name="id" value="<?= (int) $editTicket['id'] ?>"><?php endif; ?>
     <div class="form-grid">
       <label>Cliente<select name="client_id"><?php foreach ($clients as $client): ?><option value="<?= (int) $client['id'] ?>" <?= ($editTicket['client_id'] ?? 0) == $client['id'] ? 'selected' : '' ?>><?= e($client['trade_name'] ?: $client['legal_name']) ?></option><?php endforeach; ?></select></label>
-      <label>Responsavel<select name="assigned_to"><option value="">Nao atribuido</option><?php foreach ($users as $user): ?><option value="<?= (int) $user['id'] ?>" <?= ($editTicket['assigned_to'] ?? 0) == $user['id'] ? 'selected' : '' ?>><?= e($user['name']) ?></option><?php endforeach; ?></select></label>
+      <label>Responsável<select name="assigned_to"><option value="">Não atribuído</option><?php foreach ($users as $user): ?><option value="<?= (int) $user['id'] ?>" <?= ($editTicket['assigned_to'] ?? 0) == $user['id'] ? 'selected' : '' ?>><?= e($user['name']) ?></option><?php endforeach; ?></select></label>
       <label class="full">Titulo<input name="title" value="<?= e($editTicket['title'] ?? '') ?>" required></label>
       <label>Prioridade<select name="priority"><?php foreach (['low'=>'Baixa','normal'=>'Normal','high'=>'Alta','urgent'=>'Urgente'] as $value=>$label): ?><option value="<?= $value ?>" <?= ($editTicket['priority'] ?? 'normal') === $value ? 'selected' : '' ?>><?= $label ?></option><?php endforeach; ?></select></label>
       <label>Status<select name="status"><?php foreach (['open'=>'Aberto','waiting'=>'Aguardando','in_progress'=>'Em andamento','resolved'=>'Resolvido','closed'=>'Fechado','cancelled'=>'Cancelado'] as $value=>$label): ?><option value="<?= $value ?>" <?= ($editTicket['status'] ?? 'open') === $value ? 'selected' : '' ?>><?= $label ?></option><?php endforeach; ?></select></label>
-      <label class="full">Descricao<textarea name="description" required><?= e($editTicket['description'] ?? '') ?></textarea></label>
+      <label class="full">Descrição<textarea name="description" required><?= e($editTicket['description'] ?? '') ?></textarea></label>
     </div>
     <div class="modal-actions"><a class="secondary" href="tickets.php">Cancelar</a><button class="primary">Salvar chamado</button></div>
   </form>
@@ -161,18 +161,18 @@ render_header('Chamados', 'Atendimento', 'tickets', $ticketActions);
   </div>
   <div class="view-content">
     <section class="view-section">
-      <h3>Informacoes</h3>
+      <h3>Informações</h3>
       <div class="view-grid">
         <div><span>Chamado</span><strong><?= e($viewTicket['ticket_number']) ?></strong></div>
         <div><span>Cliente</span><strong><?= e($viewTicket['trade_name'] ?: $viewTicket['legal_name']) ?></strong></div>
-        <div><span>Responsavel</span><strong><?= e($viewTicket['assigned_name'] ?: 'Nao atribuido') ?></strong></div>
+        <div><span>Responsável</span><strong><?= e($viewTicket['assigned_name'] ?: 'Não atribuído') ?></strong></div>
         <div><span>Prioridade</span><strong><?= e(ucfirst($viewTicket['priority'])) ?></strong></div>
         <div><span>Status</span><strong><?= e($ticketStatusLabels[$viewTicket['status']] ?? ucfirst($viewTicket['status'])) ?></strong></div>
         <div><span>Abertura</span><strong><?= e($viewTicket['opened_at'] ?: '-') ?></strong></div>
       </div>
     </section>
     <section class="view-section">
-      <h3>Descricao</h3>
+      <h3>Descrição</h3>
       <p class="view-observations"><?= nl2br(e($viewTicket['description'])) ?></p>
     </section>
   </div>
